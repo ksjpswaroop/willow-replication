@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "willow-replication"
+version = "0.1.0"
+description = "From-scratch replication of Google's Willow below-threshold QEC result"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "stim>=1.15",
+    "pymatching>=2.4",
+    "numpy>=2.0",
+    "matplotlib>=3.8",
+    "networkx>=3.0",
+    "scipy>=1.11",
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-x -v"

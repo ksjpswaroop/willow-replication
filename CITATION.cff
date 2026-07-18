@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code in academic work, please cite it as below."
+title: "Willow Replication: A from-scratch reproduction of the below-threshold surface code result"
+type: code
+date-released: 2026-07-18
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Kallakuri
+    given-names: Swaroop
+    affiliation: Piren Technologies
+    email: ksjpswaroop@gmail.com
+references:
+  - type: article
+    title: "Quantum error correction below the surface code threshold"
+    authors:
+      - family-names: Acharya
+        given-names: Google Quantum AI
+    journal: "Nature"
+    volume: "638"
+    pages: "920–926"
+    year: 2024
+    doi: "10.1038/s41586-024-08449-y"
+    url: "https://arxiv.org/abs/2408.13687"
