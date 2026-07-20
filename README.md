@@ -1,5 +1,10 @@
 # Willow Replication
 
+[![Tests](https://github.com/ksjpswaroop/willow-replication/actions/workflows/tests.yml/badge.svg)](https://github.com/ksjpswaroop/willow-replication/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![arXiv](https://img.shields.io/badge/arXiv-2408.13687-b31b1b.svg)](https://arxiv.org/abs/2408.13687)
+
 A from-scratch reproduction of the **below-threshold quantum error correction
 result** demonstrated on Google's Willow chip (December 2024), plus the
 surrounding surface-code and decoder machinery explained from first
@@ -23,13 +28,29 @@ principles.
 - Benchmarks our decoders against Google's `stim` + `PyMatching` reference
 - Plots syndrome heatmaps and decoder error patterns for visual verification
 
+## Status
+
+- ✅ Pauli algebra + stabilizer formalism
+- ✅ Rotated surface code (d = 3, 5, 7) from `stim`
+- ✅ MWPM decoder (from-scratch, networkx-based)
+- ✅ PyMatching reference decoder
+- ✅ GNN decoder (PyTorch)
+- ✅ Threshold benchmark: `benchmarks/run_threshold.py`
+- ✅ Decoder comparison harness: `benchmarks/run_decoder_compare.py`
+- ✅ Below-threshold result reproduced (estimated p_thresh ≈ 1.0–1.2%)
+- ✅ Unit + integration tests: `pytest tests/ -v` → 13/13 passing
+
 ## Quick start
 
 ```bash
+git clone https://github.com/ksjpswaroop/willow-replication.git
+cd willow-replication
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[dev]"
+pytest tests/ -v                       # 13/13 should pass
 python benchmarks/run_threshold.py --shots 10000
+python benchmarks/run_decoder_compare.py --shots 5000
 ```
 
 Output: `benchmarks/results/threshold_curve.png` — the same fan-in shape

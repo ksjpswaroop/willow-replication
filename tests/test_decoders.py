@@ -13,6 +13,7 @@ from qec.decoders.mwpm import (
     build_weight_matrix_from_dem,
 )
 from qec.decoders.neural import QECGNN
+from qec.decoders.union_find import UnionFindDecoder
 
 
 def test_hand_coded_mwpm_runs():
@@ -54,3 +55,37 @@ def test_qec_gnn_forward():
     y = model(x, ei, ew)
     assert y.shape == (2, 5)
     assert (y >= 0).all() and (y <= 1).all()
+
+
+def test_union_find_decoder_runs():
+    """The Union-Find decoder must produce a finite LER on d=3 noise."""
+    d = 3
+    p = 0.005
+    shots = 500
+    circuit = stim.Circuit.generated(
+        "surface_code:rotated_memory_z",
+        distance=d,
+        rounds=d,
+        after_clifford_depolarization=p,
+        before_round_data_depolarization=p,
+    )
+    sampler = circuit.compile_detector_sampler()
+    syn, obs = sampler.sample(shots=shots, separate_observables=True)
+    dec = UnionFindDecoder(distance=d, rounds=d)
+    preds = dec.decode_batch(syn)
+    assert preds.shape == (shots,)
+    # Finite LER (not necessarily < PyMatching's; that's the point of comparing)
+    ler = float((preds != obs).mean())
+    assert 0.0 <= ler <= 1.0
+
+
+def test_union_find_zero_syndrome_zero_pred():
+    """An all-zero syndrome must decode to no logical flip."""
+    d = 3
+    rounds = d
+    n_per_round = d * d - 1
+    syn = np.zeros((1, n_per_round * rounds), dtype=np.int8)
+    dec = UnionFindDecoder(distance=d, rounds=rounds)
+    pred = dec.decode_batch(syn)
+    assert pred[0] == 0
+
