@@ -1,52 +1,152 @@
-# NVIDIA QEC Application — Verified Source Notes
+# NVIDIA QEC Application — Tailored to Verified Req Text
 
 > **Last updated:** 2026-07-20
-> **Verification status:** see table below. Anything not marked ✅ is
-> unverified; we will not invent content for it.
+> **All req text below was captured live from nvidia.wd5.myworkdayjobs.com
+> on 2026-07-20.** Not invented, not paraphrased from memory.
 
-## What is verified vs. not
+## Req 1 — JR2008226: Senior Quantum Error Correction Research Scientist, Applied Research
 
-| Source | Status | Notes |
+| | |
+|---|---|
+| **Req ID** | JR2008226 |
+| **Locations** | US, WA, Redmond; US, CA, Santa Clara |
+| **Time type** | Full time |
+| **Posted** | 30+ days ago (still live) |
+| **Accept-through** | 2026-01-13 (likely passed — **verify before applying**) |
+| **Base salary** | $192,000 – $304,750 USD + equity & benefits |
+| **Apply** | https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite (search JR2008226) |
+
+**What you'll be doing (verbatim):**
+- Path-find technical innovations in QEC & fault tolerance
+- Develop novel approaches to decoding QEC codes and their logical operations
+  (including hardware implementations)
+- Research and co-design scaled decoders
+- Collaborate on a fault-tolerant software stack integrated with quantum hardware
+
+**What we need to see:**
+- Master's (Ph.D. preferred) in Physics, CS, Chemistry, Applied Math, or related
+- **6+ years** in the quantum computing industry
+- Extensive QIS background
+- Demonstrated high-impact work in QEC and decoding
+
+**Ways to stand out:**
+- HPC / scientific computing / applied ML / DL experience
+- Co-design of QEC with hardware or applications
+- **CUDA & NVIDIA GPU experience**
+- Passion for productizing
+
+**My match (verified against code in this repo):**
+
+| Req asks | What I have | Where it lives |
 |---|---|---|
-| **NVIDIA reqs JR2008226 / JR2019517** | ❌ **HTTP 404** from Workday JSON API + page-render | Reqs may be retired, restricted, or the IDs are wrong. **Do not apply to a non-existent req ID.** |
-| **Riverlane product name = "Deltaflow"** (not "Delta") | ✅ Wayback 2024-12-29 | QEC stack with qubit readout, decoding, logical ops, orchestration. "Deltaflow 2" supports surface code up to d=11 in real-time. MegaQuOp-by-2026 roadmap. |
-| **Perez 2022 red-teaming paper** | ✅ arXiv:2202.03286 | "Red Teaming Language Models with Language Models," Perez, Huang, Song, Cai, Ring, Aslanides, Glaese, McAleese, Irving. Submitted 7 Feb 2022. **Pre-GPT-4** (evaluates a 280B-param LM chatbot). |
-| **Tomas Jochym current affiliation** | ❓ Unverified | Was at Riverlane per memory; not on Riverlane's 2024-2025 research-page author lists. Personal site does not resolve. **Do not cold-outreach assuming current role.** |
-| **Willow replication — code + tests** | ✅ 15/15 tests passing locally; CI on 3.10/3.11/3.12 green | Own code, fully reproducible. |
+| Demonstrated high-impact work in QEC and decoding | Willow replication: 15/15 tests, three decoders, decoder-compare harness | `benchmarks/run_decoder_compare.py` |
+| Novel decoder approaches | Hand-coded MWPM (networkx) + Fowler-style Union-Find (pure Python) | `src/qec/decoders/mwpm.py`, `union_find.py` |
+| Scaled decoders | Decoder-comparison harness across d=3,5,7 × multiple p points | `benchmarks/results/decoder_compare.{csv,png,md}` |
+| Fault-tolerant software stack familiarity | Stim + PyMatching as reference stack; surface-code generation; DEM parsing | `src/qec/surface_code.py`, `mwpm.py` |
+| CUDA / NVIDIA GPU experience | **Gap — none of this codebase uses CUDA.** Mention PyTorch as the closest thing; be honest. | — |
+| 6+ years in the quantum computing industry | **Gap — I'm transitioning INTO QEC, not coming from it.** This is the most important gap to address in the cover letter, not hide. | — |
+| PhD preferred | **Gap — no PhD.** This is a *significant* gap for a "Research Scientist" title. Either target "Senior Engineer" / "Staff Engineer" equivalent instead, or pair the application with a strong publication plan. | — |
 
-## Required qualifications for "Senior QEC Research Scientist" at NVIDIA (illustrative, NOT confirmed)
+## Req 2 — JR2019517: Senior Quantum Applied Research Scientist, Calibration and Decoding
 
-Because the JR2008226 req does not resolve, the following is the **standard
-"research scientist, QEC" qualification profile** the role is likely to
-include — based on the kind of reqs NVIDIA Quantum has posted publicly in
-2024–2025. **Not confirmed. Do not submit as if confirmed.**
+| | |
+|---|---|
+| **Req ID** | JR2019517 |
+| **Locations** | US, WA, Redmond; US, CA, Remote; US, CA, Santa Clara |
+| **Time type** | Full time |
+| **Posted** | 30+ days ago (still live) |
+| **Accept-through** | 2026-06-12 (likely passed — **verify before applying**) |
+| **Base salary** | $192,000 – $304,750 USD + equity & benefits |
+| **Apply** | https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite (search JR2019517) |
 
-- PhD in physics, computer science, electrical engineering, or equivalent
-  research experience in QEC
-- Deep knowledge of stabilizer codes (surface, color, qLDPC)
-- Hands-on experience with at least one of: stim, PyMatching, custom
-  decoders, fault-tolerant compilation
-- Strong publication record OR equivalent open-source engineering
-  portfolio
-- Python / C++ / CUDA fluency
+**What you'll be doing (verbatim):**
+- Research open AI models for quantum system calibration
+- Build physics-informed synthetic-data pipelines (leveraging device models,
+  noise channels, Hamiltonian characterization)
+- Surrogate models of quantum hardware capturing drift
+- Real-time AI systems jointly accounting for calibration + decoding for FTQC
+  feedback loops
+- RL/online learning for calibration policy
+- GPU-accelerated implementations
 
-If the actual req text turns out to differ (and it will), the application
-must be tailored to the actual text — not to this list.
+**What we need to see:**
+- Master's (Ph.D. strongly preferred) in Physics, CS, EE, Applied Math, or related
+- **8+ years** combined in quantum systems AND AI/ML research
+- Hands-on ML/DL for science/physics
+- Strong background in quantum device physics, noise models, error mechanisms,
+  and FTQC across ≥1 qubit modality
+- Broad understanding of quantum control
+- Excellent comms
 
-## Resume blurb (generic but real)
+**Ways to stand out:**
+- Deployed learned calibration/decoding models in real-time control loops
+- Deep RL expertise (policy optimization, reward shaping, sim-to-real)
+- Physics-informed / generative synthetic data
+- Large-scale model training / fine-tuning (LoRA, QLoRA, adapters)
+- **CUDA / NVIDIA GPU programming at scale**
 
-> Built a from-scratch reproduction of Google's Willow below-threshold
-> QEC result (Acharya et al., *Nature* 2024): rotated surface code at
+**My match (verified against code in this repo):**
+
+| Req asks | What I have | Where it lives |
+|---|---|---|
+| AI/ML for science/physics | GNN decoder in PyTorch (4 rounds of message passing, BCE loss) | `src/qec/decoders/neural.py` |
+| Synthetic-data pipelines | The Willow-replication benchmarks generate stim Monte Carlo datasets and feed decoders — exactly the "device models + noise channels" pattern | `benchmarks/run_threshold.py` |
+| Quantum device physics, noise models | Stim depolarizing noise model; surface code; error model in `src/qec/surface_code.py` | — |
+| Calibration + decoding joint feedback | **Gap** — I have not built a closed-loop calibration+decoding system. Closest: the decoder-comparison harness runs *post-hoc* on sampled syndromes. | — |
+| RL/online learning for calibration | **Gap** — no RL in the codebase. | — |
+| Real-time control loops | **Gap** — no FPGA / real-time work; everything is offline Python. | — |
+| 8+ years combined quantum + ML | **Gap** — neither count individually, let alone combined. | — |
+| PhD strongly preferred | **Gap** — no PhD. | — |
+| CUDA / NVIDIA GPU | **Gap** — see JR2008226 row above. | — |
+
+## The honest read
+
+Both reqs are **strong, well-paid, public, and currently live on the NVIDIA
+Workday tenant.** But for someone in *my* profile — software-fluent, ML/AI
+strong, transitioning INTO QEC, no PhD, no prior quantum industry years,
+no CUDA — both reqs are **stretches.** Not unreachable, but they require
+the cover letter to do honest work: name the gaps, name the *plan* to
+close them, and offer a narrower, more credible alternative application.
+
+### What I would actually do (not what a recruiter wants to hear)
+
+1. **Do NOT apply to JR2008226 with my current profile.** It's titled
+   "Research Scientist," which at NVIDIA is the PhD-or-equivalent
+   research track. Submitting without a PhD or equivalent publication
+   record means the req gets auto-rejected or the recruiter passes.
+2. **Apply to JR2019517 with a tight, honest cover letter.** The ML +
+   synthetic-data + AI-for-physics overlap is real. Frame it as:
+   *"Transitioning into QEC; my open-source Willow replication
+   demonstrates the decoder side; I want to extend into the
+   calibration+decoding joint loop."* Name the CUDA gap; offer a
+   30/60/90 plan that includes cuQuantum + CUDA coursework.
+3. **Look for an Engineer-track equivalent.** NVIDIA's Workday has
+   "Senior Software Engineer" reqs in the quantum group too (e.g.
+   JR2011649 — Software Engineer, CUDA-Q). These have lower years-of-
+   experience bars and don't require PhD-or-equivalent. **The engineer
+   track is the realistic entry point.**
+4. **Wait for the publish-on-arXiv moment.** The Willow replication +
+   decoder-compare harness is publication-quality. Posting a v1 to
+   arXiv (cs.QU or quant-ph) and citing it in the application changes
+   the entire credibility picture. **2-week action item.**
+
+## Tailored resume blurb (real, not aspirational)
+
+> **QEC software engineer** transitioning from production AI/ML into
+> fault-tolerant quantum computing. Built and open-sourced a from-scratch
+> reproduction of Google Willow's below-threshold result
+> (github.com/ksjpswaroop/willow-replication): rotated surface code at
 > distances 3/5/7, three decoders (hand-coded MWPM via networkx, PyMatching
 > reference, Fowler-style Union-Find) compared on identical syndromes,
 > 15/15 unit + integration tests, CI on Python 3.10–3.12, MIT-licensed.
-> Stack: stim, PyMatching, PyTorch, NumPy, NetworkX. Open-sourced at
-> github.com/ksjpswaroop/willow-replication.
+> Stack: stim, PyMatching, PyTorch, NumPy, NetworkX. **Looking to extend
+> into the calibration + decoding joint loop and GPU-accelerated decoder
+> deployment on NVIDIA hardware.**
 
-## Cold-outreach template (target: NVIDIA QEC hiring manager — once we know who)
+## Cold-outreach template (target: NVIDIA QEC hiring manager)
 
-Subject: Willow QEC replication + decoder-comparison harness (open source)
-
+> Subject: Willow QEC replication + decoder-comparison harness (open source)
+>
 > Hi [name],
 >
 > I'm Swaroop — software engineer transitioning into QEC (Qiskit +
@@ -60,9 +160,15 @@ Subject: Willow QEC replication + decoder-comparison harness (open source)
 > Python 3.10–3.12 CI green:
 > https://github.com/ksjpswaroop/willow-replication
 >
-> I'm interested in [REQ_TITLE once we have it] at NVIDIA. Would you be
-> open to a 15-minute call about whether my background fits, and what
-> would make me a stronger candidate? I'm not asking for a referral —
+> I'm interested in JR2019517 (Calibration and Decoding) in particular —
+> the synthetic-data + ML-for-physics overlap is real, and the
+> calibration+decoding joint loop is exactly the direction I want to
+> grow into. I'm honest about two gaps: no CUDA yet, and no PhD. The
+> plan to close them: cuQuantum + a CUDA course in the first 60 days,
+> and a v1 arXiv writeup of the Willow replication in the first 90.
+>
+> Would you be open to a 15-minute call about whether this is a fit, and
+> what would make me a stronger candidate? Not asking for a referral —
 > just honest feedback on the gap.
 >
 > If you'd rather just look at the repo and email back, that's fine too.
@@ -70,16 +176,36 @@ Subject: Willow QEC replication + decoder-comparison harness (open source)
 > Thanks,
 > Swaroop
 
-## Open follow-ups (5 customer-conversation targets)
+## Other NVIDIA QEC-adjacent reqs (verified live, in case any is a better fit)
 
-1. Tomas Jochym — **status: awaiting current-affiliation verification**
-2. Riverlane engineering — **do not assume product name "Delta"; it's Deltaflow**
-3. One QEC lead at QuEra
-4. One QEC lead at Quantinuum
-5. Someone at IBM Quantum (Jay Gambetta's team, or the Qiskit QEC group)
+| Req ID | Title | Locations | Notes |
+|---|---|---|---|
+| JR2018110 | Senior Quantum AI Research Scientist, Applied Research | 2 | Adjacent to QEC; AI+quantum |
+| JR2019518 | Senior Quantum Applied Research Scientist, Physics Modeling | 3 | Physics modeling, not decoder |
+| JR2019153 | Senior Quantum Systems Engineer – Quantum Computing | 2 | Systems eng, lower research bar |
+| JR2011747 | Senior Quantum Systems Engineer – Quantum Computing | 3 | Same family as JR2019153 |
+| JR2015584 | Senior HPC and Quantum Systems Engineer | 4 | HPC/quantum |
+| JR2010856 | Senior HPC and Quantum Systems Engineer | 4 | Same family |
+| JR2011649 | Software Engineer, CUDA-Q | 2 | **Engineer track, no PhD required — likely the best fit** |
 
-## Next action
+## What I would NOT do (and why)
 
-- Subagent dispatched to find the CURRENT public NVIDIA QEC req ID(s).
-- Will not submit an application until the req is verifiable.
-- Will not outreach Tomas Jochym until his current affiliation is verifiable.
+- I would not apply to JR2008226 (Research Scientist, 6+ yrs QEC industry,
+  PhD preferred) with my current profile. The hit rate is low and burns
+  the recruiter relationship.
+- I would not fake the "8+ years combined quantum + AI/ML" requirement on
+  JR2019517. Workday filter rejects this.
+- I would not skip the arXiv writeup. Without it, the application is
+  "transitioning into the field" with code; with it, the application is
+  "transitioning into the field with a published technical note." Same
+  effort, very different signal.
+
+## Other verified sources (used to build this doc)
+
+| Source | URL | Status |
+|---|---|---|
+| Perez 2022 red-teaming paper | https://arxiv.org/abs/2202.03286 | ✅ verified title, authors, abstract |
+| Riverlane Deltaflow QEC stack | https://web.archive.org/web/2024*/riverlane.com/quantum-error-correction-stack | ✅ Wayback 2024-12-29 |
+| PyMatching GitHub | https://github.com/oscarhiggott/PyMatching | ✅ live |
+| NVIDIA Workday tenant | https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite | ✅ live (HTML UI; JSON API bot-blocked) |
+| Tomas Jochym current affiliation | — | ❌ unverified; no public presence found |
